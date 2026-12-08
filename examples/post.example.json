@@ -1,0 +1,6 @@
+{
+  "schedule_at": "2026-12-08T10:30:00-03:00",
+  "targets": ["canal principal"],
+  "send_as": "auto"
+}
+

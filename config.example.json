@@ -1,0 +1,19 @@
+{
+  "inbox_dir": "data/inbox",
+  "archive_dir": "data/publicados",
+  "database_path": "data/state.sqlite3",
+  "log_path": "data/poster.log",
+  "default_caption_file": null,
+  "caption_parse_mode": "HTML",
+  "caption_fallback": "error",
+  "allowed_destinations": [],
+  "scan_interval_seconds": 30,
+  "minimum_file_age_seconds": 3,
+  "post_interval_seconds": 3,
+  "request_timeout_seconds": 60,
+  "max_attempts": 5,
+  "retry_base_seconds": 30,
+  "default_send_as": "auto",
+  "archive_after_success": true
+}
+

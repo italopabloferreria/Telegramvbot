@@ -1,0 +1,9 @@
+Olá! Chegou material novo.
+
+Assista/baixe aqui:
+<a href="https://exemplo.com/material?origem=telegram&amp;campanha=dezembro">Abrir o material</a>
+
+Mais informações: <a href="https://exemplo.com/duvidas">fale com a gente</a>
+
+Nome do arquivo: {{filename}}
+
