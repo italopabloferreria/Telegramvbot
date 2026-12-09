@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TelegramAutoPosterV2</AssemblyName>
+    <ApplicationIcon>Brand/OnlyPolemic.ico</ApplicationIcon>
+    <Product>OnlyPolemic</Product>
+    <Description>Estúdio de publicação no Telegram</Description>
+    <Version>2.1.0</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TelegramPoster.Core/TelegramPoster.Core.csproj"/>
+    <Resource Include="Brand/OnlyPolemic.ico;Brand/OnlyPolemic.png"/>
+  </ItemGroup>
+</Project>

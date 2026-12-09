@@ -1,0 +1,17 @@
+﻿OnlyPolemic 2.1 — Primeiros passos
+
+Windows 10 (2004 ou mais recente) ou Windows 11, 64 bits/x64.
+O instalador já traz o runtime .NET. Não é necessário instalar .NET, Python nem Telegram Desktop para publicar.
+
+1. Crie o seu bot publicador em https://t.me/BotFather. Guarde o token e dê ao bot permissão de publicar em cada canal de sua propriedade.
+2. Modo local (padrão, até 2 GB por vídeo): no OnlyPolemic, vá a Configurações > Configurar servidor local > Preparar servidor neste PC. A primeira preparação baixa pacotes do Alpine Linux. Se o Windows ainda não tiver WSL 2, habilite-o como administrador e reinicie se for solicitado: https://learn.microsoft.com/windows/wsl/install
+   Depois, no portal https://my.telegram.org, obtenha App api_id e App api_hash. Informe-os em Configurar servidor local e clique em Salvar e iniciar. Por fim, informe o token do BotFather na tela Configurações, escolha Local e use Testar conexão e salvar.
+3. Para vídeos de até 50 MB você também pode selecionar a API hospedada: precisa do token, mas não do WSL nem de App api_id e App api_hash.
+   Se o mesmo bot já estiver ativo na API hospedada, a migração é uma decisão separada. Use um bot dedicado, ou siga o procedimento oficial ao trocar de ambiente: https://core.telegram.org/bots/api#logout
+4. Em Canais, vincule seus destinos gratuitos e VIP. Em Biblioteca, escolha suas pastas. Para prévias do VIP privado, cadastre em Canais > Configurar acesso VIP o link do bot que recebe seus clientes. O token do publicador não deve ser usado como link.
+5. Para cortar vídeos ou aplicar marca-d'água, instale FFmpeg. Você pode marcar a opção no instalador, ou usar: winget install --id Gyan.FFmpeg.Essentials --exact --source winget
+6. Monte o post no Editor ou prepare seus cortes. Revise os destinos e acione a fila somente quando estiver pronto para enviar.
+
+As chaves são protegidas para o usuário do Windows. Não envie tokens ou hashes a terceiros. Nenhuma credencial, canal ou arquivo de quem empacotou acompanha o Setup.
+Desinstalar o programa não apaga modelos, filas, credenciais protegidas nem a distribuição WSL dedicada. O runtime local é baseado no pacote telegram-bot-api do Alpine Edge, cujo upstream é https://github.com/tdlib/telegram-bot-api.
+

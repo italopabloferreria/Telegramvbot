@@ -1,0 +1,95 @@
+<Window x:Class="TelegramPoster.Desktop.PresetPickerWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Legendas predefinidas · Telegram Auto Poster" Width="946" Height="705" MinWidth="720" MinHeight="530"
+ WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="{StaticResource Canvas}" FontSize="14" FontFamily="Segoe UI">
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,12">
+   <TextBlock Text="Legendas de publicação" FontSize="24" FontWeight="SemiBold"/>
+   <TextBlock Text="Escolha um dos 100 textos iniciais ou salve suas próprias versões com link."
+     Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Panel}" Padding="12">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel>
+      <ComboBox x:Name="Scope" SelectionChanged="Refresh" AutomationProperties.Name="Biblioteca de legendas">
+       <ComboBoxItem Content="Textos iniciais (100)"/><ComboBoxItem Content="Meus modelos"/><ComboBoxItem Content="Todos"/>
+      </ComboBox>
+      <TextBlock Style="{StaticResource Label}" Text="Buscar no nome ou no texto"/>
+      <TextBox x:Name="Search" TextChanged="Refresh" AutomationProperties.Name="Buscar legenda"/>
+     </StackPanel>
+     <ListBox Grid.Row="1" x:Name="Results" DisplayMemberPath="Name" SelectionChanged="SelectPreset"
+       Margin="0,8,0,8" AutomationProperties.Name="Legendas encontradas"/>
+     <DockPanel Grid.Row="2">
+      <Button DockPanel.Dock="Right" Content="Novo modelo" Click="NewPreset"/>
+      <TextBlock x:Name="ResultCount" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+     </DockPanel>
+    </Grid>
+   </Border>
+   <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="14,10">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,6,0">
+      <TextBlock Style="{StaticResource Label}" Text="Nome do modelo"/>
+      <TextBox x:Name="PresetName" MaxLength="100" AutomationProperties.Name="Nome do modelo"/>
+      <TextBlock Style="{StaticResource Label}" Text="Legenda"/>
+      <TextBox x:Name="Body" MinHeight="91" MaxHeight="132" TextWrapping="Wrap" AcceptsReturn="True"
+        VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Texto da legenda"/>
+      <CheckBox x:Name="HtmlBody" Content="Interpretar tags HTML no texto" Margin="0,5,0,3"/>
+      <TextBlock Style="{StaticResource Label}" Text="Escolher canal VIP"/>
+      <ComboBox x:Name="VipChannelPicker" DisplayMemberPath="Title" SelectionChanged="UpdateVipSelection"
+        AutomationProperties.Name="Escolher canal VIP"/>
+      <TextBlock x:Name="VipRouteHint" Style="{StaticResource MutedText}" Margin="0,5,0,0"
+        AutomationProperties.LiveSetting="Polite"/>
+      <Button x:Name="ConfigureAccessButton" Content="Configurar bot de acesso…" Click="ConfigureAccess"
+        HorizontalAlignment="Left" Margin="0,7,0,0" Visibility="Collapsed"/>
+      <StackPanel x:Name="VipStylePanel" Visibility="Collapsed">
+       <TextBlock Style="{StaticResource Label}" Text="Como o acesso aparece no post gratuito"/>
+       <ComboBox x:Name="VipStylePicker" SelectedIndex="0" SelectionChanged="UpdateVipSelection"
+         AutomationProperties.Name="Formato do acesso VIP">
+        <ComboBoxItem Content="Botão abaixo do vídeo (recomendado)"/>
+        <ComboBoxItem Content="Hiperlink dentro da legenda"/>
+        <ComboBoxItem Content="Hiperlink e botão"/>
+       </ComboBox>
+       <TextBlock Style="{StaticResource MutedText}" FontSize="12" Margin="0,5,0,0"
+        Text="O botão fica abaixo da publicação. O hiperlink é o texto clicável na legenda, como na referência."/>
+      </StackPanel>
+      <Expander x:Name="ManualPanel" Header="Links manuais e opções avançadas" Margin="0,10,0,0">
+       <StackPanel>
+        <TextBlock Style="{StaticResource Label}" Text="Texto clicável dentro da legenda"/>
+        <TextBox x:Name="LinkLabel" MaxLength="100" AutomationProperties.Name="Texto do hiperlink" TextChanged="UpdateVipSelection"/>
+        <TextBlock Style="{StaticResource Label}" Text="URL HTTPS do texto clicável"/>
+        <TextBox x:Name="LinkAddress" MaxLength="2048" AutomationProperties.Name="URL do hiperlink" TextChanged="UpdateVipSelection"/>
+        <TextBlock Style="{StaticResource Label}" Text="Link do botão Acessar o VIP"/>
+        <TextBox x:Name="BotAddress" MaxLength="2048" AutomationProperties.Name="Link do botão VIP" TextChanged="UpdateVipSelection"/>
+       </StackPanel>
+      </Expander>
+      <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,6,0,0" Margin="0,8,0,0">
+       <StackPanel>
+        <TextBlock Text="Prévia do acesso" Style="{StaticResource MutedText}" FontSize="12"/>
+        <TextBlock x:Name="LinkPreview" TextWrapping="Wrap" Foreground="{StaticResource Accent}"
+          TextDecorations="Underline" Margin="0,2,0,0" Visibility="Collapsed"/>
+        <Border x:Name="AccessButtonPreview" Background="{StaticResource AccentSoft}" CornerRadius="6" Padding="8"
+          Margin="0,5,0,0" Visibility="Collapsed" HorizontalAlignment="Left">
+         <TextBlock Text="Acessar o VIP" Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+        </Border>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="0,10,0,0">
+   <WrapPanel DockPanel.Dock="Right">
+    <Button Content="Cancelar" IsCancel="True"/>
+    <Button Content="Salvar nos meus modelos" Click="SavePreset" Margin="6,0,0,0"/>
+    <Button Content="Usar esta legenda" Click="UsePreset" Style="{StaticResource Primary}" Margin="6,0,0,0"/>
+   </WrapPanel>
+   <TextBlock x:Name="Status" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,7,0"
+     Text="Salvar como modelo não publica a legenda."/>
+  </DockPanel>
+ </Grid>
+</Window>

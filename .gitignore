@@ -4,6 +4,9 @@ config.json
 .venv-build/
 build/
 dist/
+Aplicativo/
+bin/
+obj/
 *.spec
 *.exe
 __pycache__/
